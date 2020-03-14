@@ -119,3 +119,18 @@ source /opt/ros/melodic/setup.bash
 ```bash
 roscore
 ```
+
+# Fix linkage of `LibEGL` libraries and enable `GL` driver for `rviz`
+1. Link `LibEGL` to proper locations
+```bash
+sudo ln -fs /opt/vc/lib/libEGL.so /usr/lib/arm-linux-gnueabihf/libEGL.so
+sudo ln -fs /opt/vc/lib/libEGL.so /usr/lib/arm-linux-gnueabihf/libEGL.so.1
+sudo ln -fs /opt/vc/lib/libGLESv2.so /usr/lib/arm-linux-gnueabihf/libGLESv2.so
+sudo ln -fs /opt/vc/lib/libGLESv2.so /usr/lib/arm-linux-gnueabihf/libGLESv2.so.2
+sudo ldconfig
+```
+2. Enable `GL` driver
+```bash
+sudo raspi-config
+```
+Then select: `Advanced Options` ---> `GL Driver` ---> `GL (Fake KMS)`
