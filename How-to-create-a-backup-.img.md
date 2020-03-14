@@ -1,45 +1,45 @@
 # TODO: add pics and default files
 # Shrink/Decrease the filesystem size (reclaim unused space)
 1. Get partitions information and see which one is the SD Card
-```bash
-df -l -h -B 1M -l --output=used,avail,pcent,source,target
-```
+    ```bash
+    df -l -h -B 1M -l --output=used,avail,pcent,source,target
+    ```
 2. Unmount the last (large) partition
-```bash
-sudo umount /dev/mmcblk0p2
-```
+    ```bash
+    sudo umount /dev/mmcblk0p2
+    ```
 3. Check the filesystem for errors
-```bash
-sudo e2fsck -f -v -p -D -tt -C 0 /dev/mmcblk0p2
-```
+    ```bash
+    sudo e2fsck -f -v -p -D -tt -C 0 /dev/mmcblk0p2
+    ```
 4. Expand the filesystem to fill the partition in case it wasn't already expanded, this is needed to ensure that the filesystem and the partition size are aligned in size, otherwise it may cause an error later
-```bash
-sudo resize2fs -p /dev/mmcblk0p2
-```
+    ```bash
+    sudo resize2fs -p /dev/mmcblk0p2
+    ```
 5. Shrink the filesystem to the absolute minimum by repeating this command multiple times
-```bash
-sudo resize2fs -p -M /dev/mmcblk0p2
-```
+    ```bash
+    sudo resize2fs -p -M /dev/mmcblk0p2
+    ```
 
 ***
 
 # Shrink/Decrease the partition size
 1. Get the size of the new filesystem in `MB` and save these 2 fields: `Block count` and `Block size`.
 
-Multiply them together to get the filesystem size in `Bytes` then divide by (1024*1024 = 1048576) and round up to convert it to `MB`
-```bash
-sudo dumpe2fs -f -h /dev/mmcblk0p2 | grep Block
-```
+    Multiply them together to get the filesystem size in `Bytes` then divide by (1024*1024 = 1048576) and round up to convert it to `MB`
+    ```bash
+    sudo dumpe2fs -f -h /dev/mmcblk0p2 | grep Block
+    ```
 2. Re-check the filesystem for errors
-```bash
-sudo e2fsck -f -v -p -D -tt -C 0 /dev/mmcblk0p2
-```
+    ```bash
+    sudo e2fsck -f -v -p -D -tt -C 0 /dev/mmcblk0p2
+    ```
 3. Run `fdisk` command on the whole SD Card (not just the large partition).
 
-Changes will remain in memory only, until you decide to write them
-```bash
-sudo fdisk /dev/mmcblk0
-```
+    Changes will remain in memory only, until you decide to write them
+    ```bash
+    sudo fdisk /dev/mmcblk0
+    ```
 
 4. Press `P` to check for the available partitions informations, save the `Start` sector of the second/large partition
 5. Press `D` to delete the large partition and select its ID when prompted
@@ -57,14 +57,14 @@ sudo fdisk /dev/mmcblk0
 11. Press `P` again to make sure everything is as required/needed
 12. Finally press `W` to write the changes to the SD Card and exit the tool
 13. Re-check filesystem again for errors
-```bash
-sudo e2fsck -f -v -p -D -tt -C 0 /dev/mmcblk0p2
-```
+    ```bash
+    sudo e2fsck -f -v -p -D -tt -C 0 /dev/mmcblk0p2
+    ```
 14. Mount the partition, the expression \`whoami\` is automatically replaced with the username
-```bash
-sudo mkdir -p /media/`whoami`/rootfs
-sudo mount /dev/mmcblk0p2 /media/`whoami`/rootfs
-```
+    ```bash
+    sudo mkdir -p /media/`whoami`/rootfs
+    sudo mount /dev/mmcblk0p2 /media/`whoami`/rootfs
+    ```
 
 ***
 
