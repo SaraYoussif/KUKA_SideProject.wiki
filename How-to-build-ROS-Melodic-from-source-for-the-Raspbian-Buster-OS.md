@@ -62,6 +62,7 @@ cd ~/ros_catkin_ws
 rosdep install --from-paths src --ignore-src --rosdistro melodic -y
 ```
 
+
 # Install the remaining dependencies
 1. Increase the swap partition size, this is mandatory otherwise the make/installation process will hang due to heavy RAM usage
 ```bash
@@ -120,6 +121,7 @@ source /opt/ros/melodic/setup.bash
 roscore
 ```
 
+
 # Fix linkage of `LibEGL` libraries and enable `GL` driver for `rviz`
 1. Link `LibEGL` to proper locations
 ```bash
@@ -134,3 +136,13 @@ sudo ldconfig
 sudo raspi-config
 ```
 Then select: `Advanced Options` ---> `GL Driver` ---> `GL (Fake KMS)`
+
+3. Test to see if `rviz` is working.
+In a terminal session run
+```bash
+roscore
+```
+And in another terminal session run
+```bash
+rviz
+```
