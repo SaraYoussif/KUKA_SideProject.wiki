@@ -5,6 +5,7 @@ needed because the certificates of the download sources/websites may be invalida
 sudo date -s "14 MAR 2020 10:06:30"
 ```
 
+***
 
 # Download required dependencies
 1. Add ROS packages link to the APT packages sources, and add its key to authenticate the packages
@@ -62,6 +63,7 @@ cd ~/ros_catkin_ws
 rosdep install --from-paths src --ignore-src --rosdistro melodic -y
 ```
 
+***
 
 # Install the remaining dependencies
 1. Increase the swap partition size, this is mandatory otherwise the make/installation process will hang due to heavy RAM usage
@@ -106,6 +108,7 @@ sudo /etc/init.d/dphys-swapfile stop
 sudo /etc/init.d/dphys-swapfile start
 ```
 
+***
 
 # Add ROS environment variables to `.bashrc` and test if it works
 1. Add the environment variables of ROS to `.bashrc` so that they're added to the terminal session every time it's started
@@ -121,6 +124,7 @@ source /opt/ros/melodic/setup.bash
 roscore
 ```
 
+***
 
 # Fix linkage of `LibEGL` libraries and enable `GL` driver for `rviz`
 1. Link `LibEGL` to proper locations
